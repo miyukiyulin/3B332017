@@ -1,0 +1,702 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Arial;
+}
+
+body{
+  background: skyblue;          /* 白天預設天空藍 */
+  color: #0b1c3d;               /* 深藍文字 */
+  transition: background .4s,color .4s;
+}
+
+header{
+  background: skyblue;
+  color:#0b1c3d;
+  padding:20px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+header h1{
+  letter-spacing:4px;
+  font-size:28px;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+}
+
+nav li{position:relative;}
+
+nav a{
+  color:#0b1c3d;
+  text-decoration:none;
+  padding:12px 20px;
+  font-weight:500;
+  cursor:pointer;
+}
+
+nav a:hover{color:#e63946;}
+
+/* Dropdown */
+.dropdown{
+  display:none;
+  position:absolute;
+  top:48px;
+  left:0;
+  background:#0b1c3d;
+  min-width:180px;
+  flex-direction:column;
+  border-radius:0;
+  overflow:hidden;
+}
+
+.dropdown a{
+  color:#fff;
+  padding:12px 20px;
+}
+
+nav li:hover .dropdown{display:flex;}
+
+/* ===============================
+   🌗 深夜切換按鈕
+=============================== */
+.darkBtn{
+  position:fixed;
+  top:90px;
+  left:20px;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#fff;
+  border:none;
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+  transition:.3s;
+  z-index:200;
+}
+.darkBtn:hover{transform:scale(1.1);}
+
+/* ===============================
+   🖼 Slider
+=============================== */
+.slider{
+  height:75vh;
+  position:relative;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:1s;
+}
+.slide.active{opacity:1;
+border-radius: 0;}
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius: 0;
+}
+
+/* ===============================
+   📦 Section
+=============================== */
+section{
+  display:none;
+  max-width:1300px;
+  margin:auto;
+  padding:90px 40px;
+}
+section.active{display:block;}
+
+section h3{
+  text-align:center;
+  margin-bottom:50px;
+  font-size:2.4rem;
+  color:#0b1c3d;
+}
+
+/* ===============================
+   🛍 商品卡片
+=============================== */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+}
+
+.card{
+  background:#fff3d6;           /* 米黃色 */
+  color:#0b1c3d;
+  border-radius:16px;
+  box-shadow:0 20px 35px rgba(0,0,0,.12);
+  transition:.4s;
+}
+
+.card:hover{
+  background:#ffe3a3;
+  transform:translateY(-12px);
+}
+
+.card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:16px 16px 0 0;
+}
+
+.info{
+  padding:15px;
+  text-align:center;
+}
+
+button{
+  padding:10px;
+  width:100%;
+  background:steelblue;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* ===============================
+   🧩 Info Area
+=============================== */
+.info-area{
+  background:skyblue;
+  color:#fff;
+  padding:80px 40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+  text-align:center;
+}
+
+.info-box{
+  background:#0b1c3d;
+  padding:35px;
+  border-radius:14px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.info-box:hover{
+  background:#e63946;
+  transform:translateY(-6px);
+}
+
+/* ===============================
+   🌙 深夜模式
+=============================== */
+body.dark{
+  background:#0b1c3d;
+  color:#fff;
+}
+
+body.dark header{
+  background:#08142f;
+  color:#fff;
+}
+
+body.dark nav a{color:#fff;}
+
+body.dark section h3{color:#fff;}
+
+body.dark .card{
+  background:#f6b425;           /* 黃色卡片 */
+  color:#000;
+}
+
+body.dark .card:hover{
+  background:#fff7e6;
+}
+
+body.dark .info-area{background:#08142f;}
+body.dark .info-box{background:#f6b425;
+color: #0b1c3d;}
+
+body.dark footer{
+  background:#08142f;
+  color:#fff;
+}
+
+/* ===============================
+   🌙 深夜模式購物車文字顏色調整
+=============================== */
+body.dark .cart-section {
+  background: #ffff;  /* 深夜模式淺藍背景 */
+}
+
+body.dark .cart-item {
+  background: skyblue;  /* 卡片背景深藍 */
+  color: #001f5b;       /* 商品文字深藍 */
+}
+
+body.dark .cart-info h4,
+body.dark .cart-info p {
+  color: #001f5b;       /* 商品名稱、數量、說明文字深藍 */
+}
+
+body.dark .cart-subtotal {
+  color: #e63946;       /* 價錢用紅色 */
+}
+
+body.dark #cartQty,
+body.dark #cartTotal {
+  color: #001f5b;       /* 商品總數、總金額深藍 */
+}
+
+/* 刪除按鈕 */
+body.dark .cart-del {
+  color: #ccc;           /* 刪除按鈕顏色淡一點 */
+}
+body.dark .cart-del:hover {
+  color: #e63946;
+}
+
+
+/* ===============================
+   📱 RWD
+=============================== */
+.hamburger{display:none;font-size:28px;cursor:pointer;}
+
+@media(max-width:768px){
+  nav ul{
+    position:absolute;
+    top:75px;
+    right:0;
+    background:#0b1c3d;
+    flex-direction:column;
+    width:100%;
+    display:none;
+  }
+  nav ul.show{display:flex;}
+  .hamburger{display:block;}
+}
+
+/* ===============================
+   🖼 商品詳細頁圖片輪播
+=============================== */
+.detail-slider{
+  position:relative;
+}
+
+.detail-slider img{
+  width:100%;
+  border-radius:16px;
+}
+
+/* 左右切換按鈕 */
+.detail-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:none;
+  background:rgba(0,0,0,0.55);
+  color:#fff;
+  font-size:28px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.detail-btn.left{left:12px;}
+.detail-btn.right{right:12px;}
+
+.detail-btn:hover{
+  background:rgba(0,0,0,0.8);
+  transform:translateY(-50%) scale(1.1);
+}
+.cart-section{
+  max-width:900px;
+  margin:60px auto;
+  background:#eaf3ff;      /* 淺藍背景 */
+  padding:30px;
+  border-radius:12px;
+}
+
+/* 單一商品 */
+.cart-item{
+  display:flex;
+  align-items:center;
+  background:#fff;
+  margin-bottom:15px;
+  padding:15px;
+  border-radius:10px;
+  animation:fadeIn .3s ease;
+}
+
+/* ===============================
+   🛒 購物車整體區塊
+=============================== */
+.cart-section{
+  max-width:900px;
+  margin:80px auto;
+  padding:30px;
+  border-radius:20px;
+  background:#eaf4ff;   /* 白天：淺藍 */
+}
+
+/* ===== 商品卡片 ===== */
+.cart-item{
+  display:grid;
+  grid-template-columns:100px 1fr 120px;
+  gap:20px;
+  align-items:center;
+  background:#fff7e6;   /* 白天：米黃色 */
+  padding:18px 22px;
+  margin-bottom:18px;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+  animation:cartFade .35s ease;
+  transition:.3s;
+}
+
+.cart-item:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 40px rgba(0,0,0,.18);
+}
+
+@keyframes cartFade{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== 商品圖片 ===== */
+.cart-img{
+  width:100px;
+  height:100px;
+  object-fit:cover;
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+
+/* ===== 中間資訊 ===== */
+.cart-info h4{
+  font-size:18px;
+  margin-bottom:6px;
+  color:#0b1c3d;
+}
+
+.cart-info p{
+  font-size:15px;
+  opacity:.85;
+}
+
+/* ===== 數量控制 ===== */
+.cart-qty{
+  margin-top:12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.cart-qty button{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:none;
+  background:#0b1c3d;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.cart-qty button:hover{
+  transform:scale(1.15);
+  background:#e63946;
+}
+
+/* ===== 右側小計 ===== */
+.cart-right{
+  text-align:right;
+}
+
+.cart-subtotal{
+  font-size:20px;
+  font-weight:bold;
+  color:#e63946;
+  margin-bottom:10px;
+}
+
+/* 刪除按鈕 */
+.cart-del{
+  background:none;
+  border:none;
+  font-size:14px;
+  color:#666;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.cart-del:hover{
+  color:#e63946;
+  transform:scale(1.1);
+}
+
+/* ===== Summary 區 ===== */
+.cart-summary{
+  margin-top:35px;
+  padding-top:25px;
+  border-top:2px dashed #0b1c3d;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.cart-summary p{
+  font-size:18px;
+  font-weight:600;
+}
+
+/* 按鈕 */
+/* ===== 購物車按鈕間距優化 ===== */
+.cart-actions{
+  display:flex;
+  gap:22px;                 /* ⭐ 關鍵：拉開距離 */
+  justify-content:flex-end; 
+  margin-top:20px;
+}
+
+.cart-actions button{
+  min-width:140px;          /* 按鈕大小一致 */
+}
+
+/* 手機版：上下排列更好點 */
+@media(max-width:600px){
+  .cart-actions{
+    flex-direction:column;
+    gap:16px;
+    align-items:stretch;
+  }
+
+  .cart-actions button{
+    width:100%;
+  }
+}
+
+footer {
+  text-align: center;       /* 文字置中 */
+  padding: 20px 0;          /* 上下內距 */
+  background: #0b1c3d;      /* 背景色，可選 */
+  color: #fff;              /* 文字顏色，可選 */
+  font-size: 16px;          /* 字體大小，可選 */
+}
+/* ===== 🔍 搜尋框 ===== */ 
+.search-box{ margin-left:20px; } 
+.search-box input{ padding:8px 14px; border-radius:20px; border:1px solid #ccc; outline:none; font-size:14px; width:200px; transition:.3s; } 
+.search-box input:focus{ width:260px; border-color:#e63946; }
+
+/* ===============================
+   結帳頁面美化
+=============================== */
+.checkout-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 40px 30px;
+  background: #fefefe;
+  color: #0b1c3d;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  border-radius: 15px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+.checkout-container h3 {
+  text-align: center;
+  font-size: 1.8em;
+  margin-bottom: 30px;
+  color: #1e4c8b;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+  color: #0b1c3d;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group textarea:focus {
+  border-color: #1e4c8b;
+  box-shadow: 0 0 5px rgba(30,76,139,0.3);
+  outline: none;
+}
+
+/* ===============================
+   Radio / Checkbox 美化
+   固定白底 + 深藍邊框 + icon
+=============================== */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 2px solid #1e4c8b; /* 固定深藍邊框 */
+  background: #fff;           /* 固定白底 */
+  cursor: pointer;
+  transition: box-shadow 0.3s;
+}
+
+.radio-group label img {
+  height: 20px;
+  vertical-align: middle;
+  border-radius: 4px;
+}
+
+.radio-group input[type="radio"] {
+  accent-color: #1e4c8b; /* 深藍色選取點 */
+  margin-right: 8px;
+}
+
+/* hover 效果 */
+.radio-group label:hover {
+  box-shadow: 0 0 10px rgba(30,76,139,0.2);
+}
+
+/* 點選時不改變背景或邊框 */
+.radio-group input[type="radio"]:checked + img,
+.radio-group input[type="radio"]:checked + span,
+.radio-group input[type="radio"]:checked {
+  /* 無需更改，保持白底 + 深藍邊框 */
+}
+
+/* ===============================
+   按鈕
+=============================== */
+.form-actions {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn-confirm,
+.btn-back {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1em;
+  transition: all 0.3s;
+}
+
+.btn-confirm {
+  background: linear-gradient(90deg, #0b1c3d, #0b1c3d);
+  color: #fff;
+}
+
+.btn-confirm:hover {
+  background: linear-gradient(90deg, #3a7bd5, #1e4c8b);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.btn-back {
+  background: #e63946;
+  color: #fff;
+  padding: 18px 25px;   /* 增大按鈕 */
+  font-size: 1.1em;     /* 字型加大 */
+  font-weight: 600;
+  border-radius: 10px;  /* 圓角稍微加大 */
+}
+
+.btn-back:hover {
+  background: #c5303e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+section { display: none; padding: 20px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background-color: #fff7e6; /* 米黃色背景 */
+}
+
+th, td {
+  border: 1px solid rgb(224, 224, 134); /* 米黃色系邊框 */
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background-color: #fff7e6; /* 淡米黃色 */
+  color: #0b1c3d;
+  font-weight: bold;
+}
+
+button { padding: 5px 15px; cursor: pointer; }
+.order-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+}
+
+.order-img{
+  width:150px;
+  height:150px;
+  border-radius:12px;
+  object-fit:cover;
+  border:1px solid #fff7e6;
+  cursor:pointer;
+  transition:transform .2s, box-shadow .2s;
+}
+
+.order-img:hover{
+  transform:scale(1.2);
+  box-shadow:0 10px 20px rgba(0,0,0,.25);
+  z-index:10;
+}
+
+.order-info{
+  text-align:left;
+}
+
+.order-name{
+  font-weight:bold;
+  color:#0b1c3d;
+}
